@@ -1,1 +1,54 @@
-<!-- Accessible form component -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible User Registration Form</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+
+    <header>
+        <h1>User Registration</h1>
+    </header>
+
+    <main>
+        <section aria-labelledby="form-heading">
+            <h2 id="form-heading">Register a New User</h2>
+
+            <form id="userForm" novalidate>
+                <fieldset>
+                    <legend>User Information</legend>
+
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName"
+                           required aria-describedby="nameError">
+                    <span id="nameError" class="error-message"></span>
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                           required aria-describedby="emailError">
+                    <span id="emailError" class="error-message"></span>
+
+                    <label for="userRole">User Role</label>
+                    <select id="userRole" name="userRole" required>
+                        <option value="">Select a role</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Employee">Employee</option>
+                    </select>
+                </fieldset>
+
+                <button type="submit">Register User</button>
+
+                <p id="formMessage" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="../js/validation.js"></script>
+</body>
+</html>
+
