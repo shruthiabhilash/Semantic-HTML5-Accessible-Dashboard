@@ -1,19 +1,64 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Dashboard - Enterprise Dashboard</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+
     <header>
-        <h1>Dashboard Overview</h1>
+        <h1>Enterprise Dashboard</h1>
     </header>
-    <main>
-        <h2>Overview</h2>
-        <p>View dashboard information and statistics.</p>
-    </main>
+
+    <div class="dashboard-layout">
+        <aside>
+            <nav aria-label="Main navigation">
+                <h2>Menu</h2>
+                <ul>
+                    <li><a href="../index.html">Overview</a></li>
+                    <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+                    <li><a href="users.html">Users</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="main-content">
+            <section aria-labelledby="dashboard-heading">
+                <h2 id="dashboard-heading">Dashboard Overview</h2>
+                <p>Monitor the current status of your organization.</p>
+            </section>
+
+            <section aria-labelledby="activity-heading">
+                <h2 id="activity-heading">Activity Summary</h2>
+
+                <div class="dashboard-cards">
+                    <article>
+                        <h3>Completed Tasks</h3>
+                        <p>45</p>
+                    </article>
+
+                    <article>
+                        <h3>Ongoing Tasks</h3>
+                        <p>12</p>
+                    </article>
+
+                    <article>
+                        <h3>New Requests</h3>
+                        <p>8</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Enterprise Dashboard Project</p>
+    </footer>
+
 </body>
 </html>
