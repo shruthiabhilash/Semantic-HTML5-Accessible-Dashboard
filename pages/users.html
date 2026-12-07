@@ -1,19 +1,79 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Users</title>
+    <title>Users - Enterprise Dashboard</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+
     <header>
-        <h1>User Management</h1>
+        <h1>Enterprise Dashboard</h1>
     </header>
-    <main>
-        <h2>Users</h2>
-        <p>Manage dashboard users.</p>
-    </main>
+
+    <div class="dashboard-layout">
+        <aside>
+            <nav aria-label="Main navigation">
+                <h2>Menu</h2>
+                <ul>
+                    <li><a href="../index.html">Overview</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="users.html" aria-current="page">Users</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="main-content">
+            <section aria-labelledby="users-heading">
+                <h2 id="users-heading">User Management</h2>
+                <p>View the users registered in the system.</p>
+            </section>
+
+            <section aria-labelledby="user-table-heading">
+                <h2 id="user-table-heading">Registered Users</h2>
+
+                <table>
+                    <caption>List of registered users</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">User ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>Arun Kumar</td>
+                            <td>arun@example.com</td>
+                            <td>Admin</td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>Priya Sharma</td>
+                            <td>priya@example.com</td>
+                            <td>Manager</td>
+                        </tr>
+                        <tr>
+                            <td>103</td>
+                            <td>Rahul Das</td>
+                            <td>rahul@example.com</td>
+                            <td>Employee</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Enterprise Dashboard Project</p>
+    </footer>
+
 </body>
 </html>
