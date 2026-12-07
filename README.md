@@ -57,6 +57,7 @@ Semantic-HTML5-Accessible-Dashboard/
 ## HTML Validation
 
 The four main website pages were checked using the W3C Nu HTML Checker.
+All four main HTML pages passed validation with zero errors and zero warnings
 
 | Page | Validation Result |
 |---|---|
