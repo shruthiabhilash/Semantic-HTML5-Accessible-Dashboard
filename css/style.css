@@ -129,4 +129,21 @@ a:focus-visible {
     }
 }
 
+/* Accessible skip navigation link */
+
+.skip-link {
+    position: absolute;
+    top: -50px;
+    left: 10px;
+    background: #172554;
+    color: white;
+    padding: 12px;
+    z-index: 1000;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
 
