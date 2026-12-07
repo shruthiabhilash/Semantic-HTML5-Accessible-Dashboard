@@ -1,19 +1,64 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reports</title>
+    <title>Reports - Enterprise Dashboard</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+
     <header>
-        <h1>Reports</h1>
+        <h1>Enterprise Dashboard</h1>
     </header>
-    <main>
-        <h2>Reports Overview</h2>
-        <p>View dashboard reports.</p>
-    </main>
+
+    <div class="dashboard-layout">
+        <aside>
+            <nav aria-label="Main navigation">
+                <h2>Menu</h2>
+                <ul>
+                    <li><a href="../index.html">Overview</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="users.html">Users</a></li>
+                    <li><a href="reports.html" aria-current="page">Reports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="main-content">
+            <section aria-labelledby="reports-heading">
+                <h2 id="reports-heading">Reports</h2>
+                <p>View the organization's activity and performance reports.</p>
+            </section>
+
+            <section aria-labelledby="summary-heading">
+                <h2 id="summary-heading">Monthly Summary</h2>
+
+                <div class="dashboard-cards">
+                    <article>
+                        <h3>Tasks Completed</h3>
+                        <p>120</p>
+                    </article>
+
+                    <article>
+                        <h3>New Users</h3>
+                        <p>35</p>
+                    </article>
+
+                    <article>
+                        <h3>Projects Completed</h3>
+                        <p>14</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Enterprise Dashboard Project</p>
+    </footer>
+
 </body>
 </html>
