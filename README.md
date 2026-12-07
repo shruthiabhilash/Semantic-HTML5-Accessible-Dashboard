@@ -2,32 +2,90 @@
 # Semantic HTML5 & Accessible Component Architecture
 
 ## Project Overview
-An accessible enterprise dashboard built using HTML5, CSS, and JavaScript.
+
+This project is a multi-page enterprise dashboard developed using HTML5, CSS3, and JavaScript. It demonstrates semantic HTML structure, accessible navigation, reusable UI component examples, accessible forms, data tables, and modal dialogs.
+
+## Live Website
+
+[View the Enterprise Dashboard](https://shruthiabhilash.github.io/Semantic-HTML5-Accessible-Dashboard/)
 
 ## Features
-- Semantic HTML5 structure
-- Accessible navigation
-- Dashboard pages
-- Accessible data tables
-- Accessible forms
-- Modal dialogs
-- Form validation
 
-## Technologies
+- Multi-page dashboard with Overview, Dashboard, Users, and Reports pages.
+- Semantic HTML5 elements such as `header`, `nav`, `main`, `aside`, `section`, and `footer`.
+- Keyboard-accessible skip navigation links.
+- Accessible user management table with captions and column headings.
+- User registration form with associated labels, fieldsets, and validation.
+- JavaScript form validation for required fields and email format.
+- Accessible modal dialog using the HTML5 `dialog` element.
+- Responsive CSS styling for different screen sizes.
+- Visible keyboard focus indicators.
+
+## Technologies Used
+
 - HTML5
 - CSS3
 - JavaScript
+- GitHub Pages
+- W3C Nu HTML Checker
 
 ## Project Structure
-- index.html
-- pages/
-- css/
-- js/
-- components/
-- assets/
 
-## Accessibility
-The project aims to follow semantic HTML5 practices and WCAG accessibility principles.
+```text
+Semantic-HTML5-Accessible-Dashboard/
+├── index.html
+├── pages/
+│   ├── dashboard.html
+│   ├── users.html
+│   └── reports.html
+├── css/
+│   ├── style.css
+│   └── components.css
+├── js/
+│   ├── main.js
+│   ├── modal.js
+│   └── validation.js
+├── components/
+│   ├── header.html
+│   ├── sidebar.html
+│   ├── accessible-table.html
+│   └── accessible-form.html
+├── assets/
+└── README.md
+```
+
+## HTML Validation
+
+The four main website pages were checked using the W3C Nu HTML Checker.
+
+| Page | Validation Result |
+|---|---|
+| Overview | 0 errors, 0 warnings |
+| Dashboard | 0 errors, 0 warnings |
+| Users | 0 errors, 0 warnings |
+| Reports | 0 errors, 0 warnings |
+
+## Testing
+
+The following manual tests were performed:
+
+- Keyboard navigation and skip link.
+- Help modal open and close functionality.
+- Registration form empty-field validation.
+- Invalid email validation.
+- Successful form submission message.
+
+## Project Limitations
+
+This is a front-end demonstration project. It uses sample dashboard information and does not include a backend, database, authentication system, or permanent user registration.
+
+## Deployment
+
+The project is hosted using GitHub Pages.
+
+**Repository:** https://github.com/shruthiabhilash/Semantic-HTML5-Accessible-Dashboard
+
+**Live Demo:** https://shruthiabhilash.github.io/Semantic-HTML5-Accessible-Dashboard/
 
 ## Validation
 HTML pages will be checked using the W3C HTML Validator.
