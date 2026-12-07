@@ -87,5 +87,4 @@ The project is hosted using GitHub Pages.
 
 **Live Demo:** https://shruthiabhilash.github.io/Semantic-HTML5-Accessible-Dashboard/
 
-## Validation
-HTML pages will be checked using the W3C HTML Validator.
+
