@@ -1,1 +1,50 @@
+
+/* Accessible table styling */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+}
+
+caption {
+    text-align: left;
+    font-weight: bold;
+    padding: 12px;
+    color: #172554;
+}
+
+th,
+td {
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+}
+
+th {
+    background: #172554;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #f1f5f9;
+}
+
+tbody tr:hover {
+    background: #dbeafe;
+}
+
+/* Responsive table */
+
+@media (max-width: 600px) {
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
 /* Styles for reusable dashboard components */
