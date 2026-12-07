@@ -1,21 +1,66 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accessible Enterprise Dashboard</title>
+    <title>Enterprise Dashboard</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
     <header>
         <h1>Enterprise Dashboard</h1>
     </header>
 
-    <main>
-        <h2>Welcome</h2>
-        <p>Welcome to the accessible dashboard.</p>
-    </main>
+    <div class="dashboard-layout">
+
+        <aside>
+            <nav aria-label="Main navigation">
+                <h2>Menu</h2>
+                <ul>
+                    <li><a href="index.html" aria-current="page">Overview</a></li>
+                    <li><a href="pages/dashboard.html">Dashboard</a></li>
+                    <li><a href="pages/users.html">Users</a></li>
+                    <li><a href="pages/reports.html">Reports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="main-content">
+            <section aria-labelledby="welcome-heading">
+                <h2 id="welcome-heading">Welcome</h2>
+                <p>Welcome to the Enterprise Dashboard.</p>
+            </section>
+
+            <section aria-labelledby="overview-heading">
+                <h2 id="overview-heading">Overview</h2>
+
+                <div class="dashboard-cards">
+                    <article>
+                        <h3>Total Users</h3>
+                        <p>250</p>
+                    </article>
+
+                    <article>
+                        <h3>Active Projects</h3>
+                        <p>18</p>
+                    </article>
+
+                    <article>
+                        <h3>Pending Tasks</h3>
+                        <p>12</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <footer>
+        <p>Enterprise Dashboard Project</p>
+    </footer>
 
     <script src="js/main.js"></script>
 </body>
