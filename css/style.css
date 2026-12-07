@@ -1,1 +1,50 @@
-/* Main stylesheet for the dashboard */
+
+/* ===== General Styling ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263238;
+}
+
+/* ===== Header ===== */
+header {
+    background: #172554;
+    color: white;
+    padding: 22px 30px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+/* ===== Main Content ===== */
+main {
+    padding: 30px;
+}
+
+main h2 {
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+main p {
+    line-height: 1.6;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 600px) {
+    header {
+        padding: 18px;
+    }
+
+    main {
+        padding: 18px;
+    }
+}
+
