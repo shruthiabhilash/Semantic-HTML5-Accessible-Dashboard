@@ -15,12 +15,12 @@ const errorMessage = document.getElementById("errorMessage");
 let currentRepositories = [];
 
 let favorites = JSON.parse(
-    localStorage.getItem("devExplorerFavorites") || "[]"
+    localStorage.getItem("repoRadarFavorites") || "[]"
 );
 
 function saveFavorites() {
     localStorage.setItem(
-        "devExplorerFavorites",
+        "repoRadarFavorites",
         JSON.stringify(favorites)
     );
 }
