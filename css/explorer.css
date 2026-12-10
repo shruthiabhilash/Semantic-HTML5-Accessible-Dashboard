@@ -172,3 +172,6 @@ main section {
         padding: 16px;
     }
 }
+.loading-container[hidden] {
+    display: none;
+}
