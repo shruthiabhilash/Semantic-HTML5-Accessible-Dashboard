@@ -12,7 +12,10 @@ const statusMessage = document.getElementById("statusMessage");
 const loading = document.getElementById("loading");
 const errorMessage = document.getElementById("errorMessage");
 
+const categoryTabs = document.querySelectorAll(".category-tab");
+
 let currentRepositories = [];
+let selectedCategory = "";
 
 let favorites = JSON.parse(
     localStorage.getItem("repoRadarFavorites") || "[]"
@@ -79,7 +82,7 @@ function createRepositoryCard(repo) {
         }
 
         saveFavorites();
-        displayRepositories(currentRepositories);
+        displayRepositories(getFilteredRepositories());
         displayFavorites();
     });
 
@@ -94,6 +97,40 @@ function createRepositoryCard(repo) {
     );
 
     return card;
+}
+
+function getFilteredRepositories() {
+    const searchText = searchInput.value.toLowerCase().trim();
+
+    let filtered = currentRepositories.filter(repo => {
+        const matchesSearch =
+            repo.full_name.toLowerCase().includes(searchText) ||
+            (repo.description || "").toLowerCase().includes(searchText);
+
+        const matchesLanguage =
+            !selectedCategory ||
+            repo.language === selectedCategory;
+
+        return matchesSearch && matchesLanguage;
+    });
+
+    const sort = sortFilter.value;
+
+    if (sort === "stars") {
+        filtered.sort(
+            (a, b) => b.stargazers_count - a.stargazers_count
+        );
+    } else if (sort === "forks") {
+        filtered.sort(
+            (a, b) => b.forks_count - a.forks_count
+        );
+    } else if (sort === "updated") {
+        filtered.sort(
+            (a, b) => new Date(b.updated_at) - new Date(a.updated_at)
+        );
+    }
+
+    return filtered;
 }
 
 function displayRepositories(repositories) {
@@ -127,11 +164,21 @@ function displayFavorites() {
     });
 }
 
+function updateResults() {
+    const filteredRepositories = getFilteredRepositories();
+
+    displayRepositories(filteredRepositories);
+
+    statusMessage.textContent =
+        `${filteredRepositories.length} repositories found.`;
+}
+
+// Search using the GitHub API
 searchForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     const query = searchInput.value.trim();
-    const language = languageFilter.value;
+    const language = selectedCategory || languageFilter.value;
     const sort = sortFilter.value;
 
     if (!query) {
@@ -161,19 +208,64 @@ searchForm.addEventListener("submit", async event => {
             sort
         );
 
-        displayRepositories(currentRepositories);
+        updateResults();
 
-        statusMessage.textContent =
-            `${currentRepositories.length} repositories found.`;
-
-    }  catch (error) {
-    errorMessage.textContent = error.message;
-
-    statusMessage.textContent = "Search failed.";
-    console.error(error);
+    } catch (error) {
+        errorMessage.textContent = error.message;
+        statusMessage.textContent = "Search failed.";
+        console.error(error);
 
     } finally {
         loading.hidden = true;
+    }
+});
+
+// Real-time search while typing
+searchInput.addEventListener("input", () => {
+    if (currentRepositories.length > 0) {
+        updateResults();
+    }
+});
+
+// Category tab filtering
+categoryTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        categoryTabs.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        tab.classList.add("active");
+
+        selectedCategory = tab.dataset.language;
+
+        languageFilter.value = selectedCategory;
+
+        if (currentRepositories.length > 0) {
+            updateResults();
+        }
+    });
+});
+
+// Language dropdown filtering
+languageFilter.addEventListener("change", () => {
+    selectedCategory = languageFilter.value;
+
+    categoryTabs.forEach(tab => {
+        tab.classList.toggle(
+            "active",
+            tab.dataset.language === selectedCategory
+        );
+    });
+
+    if (currentRepositories.length > 0) {
+        updateResults();
+    }
+});
+
+// Sorting currently loaded repositories
+sortFilter.addEventListener("change", () => {
+    if (currentRepositories.length > 0) {
+        updateResults();
     }
 });
 
