@@ -13,7 +13,7 @@ export async function searchRepositories(query, language, sort) {
         order: "desc",
         per_page: "20"
     });
-
+throw new Error("Test error: API connection failed.");
     const response = await fetch(
         `https://api.github.com/search/repositories?${params}`,
         {
