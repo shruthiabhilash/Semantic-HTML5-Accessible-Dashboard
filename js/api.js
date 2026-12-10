@@ -1,5 +1,6 @@
 
 
+
 export async function searchRepositories(query, language, sort) {
     let searchQuery = query.trim();
 
@@ -13,30 +14,35 @@ export async function searchRepositories(query, language, sort) {
         order: "desc",
         per_page: "20"
     });
-throw new Error("Test error: API connection failed.");
-    const response = await fetch(
-        `https://api.github.com/search/repositories?${params}`,
-        {
-            headers: {
-                Accept: "application/vnd.github+json"
+
+    try {
+        const response = await fetch(
+            `https://api.github.com/search/repositories?${params}`,
+            {
+                headers: {
+                    Accept: "application/vnd.github+json"
+                }
             }
+        );
+
+        if (response.status === 403 || response.status === 429) {
+            throw new Error(
+                "GitHub API rate limit reached. Please wait a minute and try again."
+            );
         }
-    );
 
-    if (response.status === 403 || response.status === 429) {
-        throw new Error(
-            "GitHub API rate limit reached. Please wait a minute and try again."
-        );
+        if (!response.ok) {
+            throw new Error(
+                `GitHub API error: ${response.status}`
+            );
+        }
+
+        const data = await response.json();
+
+        return data.items;
+
+    } catch (error) {
+        throw error;
     }
-
-    if (!response.ok) {
-        throw new Error(
-            `GitHub API error: ${response.status}`
-        );
-    }
-
-    const data = await response.json();
-
-    return data.items;
 }
 
