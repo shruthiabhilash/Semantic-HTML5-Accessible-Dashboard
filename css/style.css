@@ -1,43 +1,95 @@
 
-/* General styling */
+
+/* 1. CSS DESIGN TOKENS */
+:root {
+    --primary-color: #172554;
+    --secondary-color: #1d4ed8;
+    --accent-color: #f59e0b;
+
+    --background-color: #f4f6fb;
+    --surface-color: rgba(255, 255, 255, 0.85);
+    --sidebar-color: #e2e8f0;
+    --text-color: #263238;
+    --heading-color: #172554;
+
+    --font-small: 14px;
+    --font-medium: 16px;
+    --font-large: 25px;
+    --font-heading: 30px;
+
+    --space-small: 8px;
+    --space-medium: 16px;
+    --space-large: 25px;
+    --space-xl: 30px;
+
+    --radius-small: 8px;
+    --radius-medium: 14px;
+
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transition: 0.3s ease;
+}
+
+/* 2. DARK THEME VARIABLES */
+:root[data-theme="dark"] {
+    --background-color: #0f172a;
+    --surface-color: rgba(30, 41, 59, 0.9);
+    --sidebar-color: #1e293b;
+    --text-color: #e2e8f0;
+    --heading-color: #bfdbfe;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* 3. GENERAL STYLING */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #263238;
+html {
+    scroll-behavior: smooth;
 }
 
-/* Header */
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    font-size: var(--font-medium);
+    line-height: 1.6;
+    min-width: 320px;
+}
+
+/* 4. HEADER */
 header {
-    background: #172554;
+    background: var(--primary-color);
     color: white;
-    padding: 22px 30px;
+    padding: var(--space-large) var(--space-xl);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(12px);
 }
 
 header h1 {
-    font-size: 25px;
+    font-size: var(--font-heading);
 }
 
-/* Dashboard layout */
+/* 5. DASHBOARD LAYOUT */
 .dashboard-layout {
     display: flex;
     min-height: 75vh;
+    width: 100%;
 }
 
-/* Sidebar */
+/* 6. SIDEBAR */
 aside {
     width: 230px;
-    background: #e2e8f0;
-    padding: 25px;
+    flex-shrink: 0;
+    background: var(--sidebar-color);
+    padding: var(--space-large);
 }
 
 aside h2 {
     margin-bottom: 20px;
+    color: var(--heading-color);
 }
 
 nav ul {
@@ -49,45 +101,52 @@ nav li {
 }
 
 nav a {
-    color: #172554;
+    color: var(--secondary-color);
     text-decoration: none;
     font-weight: bold;
+    transition: var(--transition);
 }
 
-nav a:hover,
-nav a:focus {
+nav a:hover {
     text-decoration: underline;
 }
 
-/* Main content */
+/* 7. MAIN CONTENT */
 main {
     flex: 1;
-    padding: 30px;
+    min-width: 0;
+    padding: var(--space-xl);
 }
 
 main h2 {
     margin-bottom: 20px;
-    color: #172554;
+    color: var(--heading-color);
 }
 
 main section {
     margin-bottom: 30px;
 }
 
-/* Dashboard cards */
+/* 8. RESPONSIVE DASHBOARD CARDS */
 .dashboard-cards {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px;
-    flex-wrap: wrap;
 }
 
 .dashboard-cards article {
-    background: white;
-    padding: 25px;
-    border-radius: 8px;
-    flex: 1;
-    min-width: 160px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    background: var(--surface-color);
+    padding: var(--space-large);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(12px);
+    transition: transform var(--transition), box-shadow var(--transition);
+    min-width: 0;
+}
+
+.dashboard-cards article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .dashboard-cards h3 {
@@ -95,47 +154,47 @@ main section {
 }
 
 .dashboard-cards p {
-    font-size: 25px;
+    font-size: var(--font-large);
     font-weight: bold;
-    color: #1d4ed8;
+    color: var(--secondary-color);
 }
 
-/* Footer */
+/* 9. TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+/* 10. FOOTER */
 footer {
-    background: #172554;
+    background: var(--primary-color);
     color: white;
     text-align: center;
     padding: 18px;
 }
 
-/* Keyboard focus */
-a:focus-visible {
-    outline: 3px solid #f59e0b;
+/* 11. KEYBOARD ACCESSIBILITY */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--accent-color);
     outline-offset: 3px;
 }
 
-/* Responsive design */
-@media (max-width: 600px) {
-    .dashboard-layout {
-        flex-direction: column;
-    }
-
-    aside {
-        width: 100%;
-    }
-
-    main {
-        padding: 18px;
-    }
-}
-
-/* Accessible skip navigation link */
-
+/* 12. SKIP NAVIGATION LINK */
 .skip-link {
     position: absolute;
     top: -50px;
     left: 10px;
-    background: #172554;
+    background: var(--primary-color);
     color: white;
     padding: 12px;
     z-index: 1000;
@@ -146,4 +205,84 @@ a:focus-visible {
     top: 10px;
 }
 
+/* 13. TABLET - 768px */
+@media (max-width: 768px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+    }
+
+    nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav li {
+        margin-bottom: 5px;
+    }
+
+    main {
+        padding: 20px;
+    }
+}
+
+/* 14. MOBILE - 600px */
+@media (max-width: 600px) {
+    header {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-cards article {
+        padding: 18px;
+    }
+}
+
+/* 15. SMALL MOBILE - 320px */
+@media (max-width: 320px) {
+    header h1 {
+        font-size: 20px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .dashboard-cards {
+        gap: 12px;
+    }
+}
+
+/* 16. LARGE DESKTOP - 1024px AND ABOVE */
+@media (min-width: 1024px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* 17. WIDE DESKTOP - 1440px AND ABOVE */
+@media (min-width: 1440px) {
+    main {
+        padding: 40px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
 
