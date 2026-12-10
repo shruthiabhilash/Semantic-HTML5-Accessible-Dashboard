@@ -112,3 +112,27 @@ The project is hosted using GitHub Pages.
 - Glassmorphism effects, soft shadows, and hover transitions.
 - Light and dark theme CSS variables.
 
+## RepoRadar – GitHub Repository Finder
+
+RepoRadar is an API-powered web application that helps developers discover and explore GitHub repositories.
+
+### Features
+- Search GitHub repositories by technology.
+- Filter repositories by programming language.
+- Sort by stars, forks, and recently updated.
+- View repository descriptions, owners, stars, and languages.
+- Add and remove favourite repositories.
+- Save favourites using Local Storage.
+- Display loading indicators and error messages.
+
+### Technologies Used
+- HTML5
+- CSS3
+- JavaScript (ES Modules)
+- Fetch API and Async/Await
+- GitHub REST API
+- Local Storage
+
+### Live Demo
+[Open RepoRadar](https://shruthiabhilash.github.io/Semantic-HTML5-Accessible-Dashboard/pages/developer-explorer.html)
+
