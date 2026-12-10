@@ -31,7 +31,6 @@ This project is a multi-page enterprise dashboard developed using HTML5, CSS3, a
 
 ## Project Structure
 
-```text
 Semantic-HTML5-Accessible-Dashboard/
 ├── index.html
 ├── pages/
@@ -39,20 +38,16 @@ Semantic-HTML5-Accessible-Dashboard/
 │   ├── users.html
 │   └── reports.html
 ├── css/
-│   ├── style.css
-│   └── components.css
 ├── js/
-│   ├── main.js
-│   ├── modal.js
-│   └── validation.js
 ├── components/
-│   ├── header.html
-│   ├── sidebar.html
-│   ├── accessible-table.html
-│   └── accessible-form.html
 ├── assets/
+├── screenshots/
+│   ├── README.md
+│   ├── mobile-320.png
+│   ├── tablet-768.png
+│   ├── laptop-1024.png
+│   └── desktop-1440.png
 └── README.md
-```
 
 ## HTML Validation
 
@@ -75,7 +70,18 @@ The following manual tests were performed:
 - Registration form empty-field validation.
 - Invalid email validation.
 - Successful form submission message.
+## Responsive Design
 
+The dashboard is designed to adapt to different screen sizes.
+
+| Screen Type | Width Tested |
+|---|---:|
+| Mobile | 320px |
+| Tablet | 768px |
+| Laptop | 1024px |
+| Desktop | 1440px |
+
+Responsive screenshots are available in the `screenshots/` folder.
 ## Project Limitations
 
 This is a front-end demonstration project. It uses sample dashboard information and does not include a backend, database, authentication system, or permanent user registration.
@@ -87,5 +93,9 @@ The project is hosted using GitHub Pages.
 **Repository:** https://github.com/shruthiabhilash/Semantic-HTML5-Accessible-Dashboard
 
 **Live Demo:** https://shruthiabhilash.github.io/Semantic-HTML5-Accessible-Dashboard/
-
+- CSS design tokens using reusable variables for colors, typography, spacing, and border radius.
+- Responsive layouts using CSS Flexbox and Grid.
+- Responsive breakpoints for mobile, tablet, laptop, and desktop screens.
+- Glassmorphism effects, soft shadows, and hover transitions.
+- Light and dark theme CSS variables.
 
