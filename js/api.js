@@ -1,4 +1,5 @@
 
+
 export async function searchRepositories(query, language, sort) {
     let searchQuery = query.trim();
 
@@ -22,11 +23,20 @@ export async function searchRepositories(query, language, sort) {
         }
     );
 
+    if (response.status === 403 || response.status === 429) {
+        throw new Error(
+            "GitHub API rate limit reached. Please wait a minute and try again."
+        );
+    }
+
     if (!response.ok) {
-        throw new Error("Unable to fetch repositories. Please try again.");
+        throw new Error(
+            `GitHub API error: ${response.status}`
+        );
     }
 
     const data = await response.json();
 
     return data.items;
 }
+
