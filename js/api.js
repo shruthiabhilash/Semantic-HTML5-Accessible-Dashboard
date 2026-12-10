@@ -1,6 +1,4 @@
 
-
-
 export async function searchRepositories(query, language, sort) {
     let searchQuery = query.trim();
 
