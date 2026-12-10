@@ -166,7 +166,7 @@ searchForm.addEventListener("submit", async event => {
         statusMessage.textContent =
             `${currentRepositories.length} repositories found.`;
 
-    } } catch (error) {
+    }  catch (error) {
     errorMessage.textContent = error.message;
 
     statusMessage.textContent = "Search failed.";
