@@ -137,6 +137,7 @@ RepoRadar is an API-powered web application that helps developers discover and e
 [Open RepoRadar](https://shruthiabhilash.github.io/Semantic-HTML5-Accessible-Dashboard/pages/developer-explorer.html)
 
 
+
 ### Project Screenshots
 
 **Repository Search Results**
@@ -145,8 +146,8 @@ RepoRadar is an API-powered web application that helps developers discover and e
 
 **Favourite Repositories**
 
-![RepoRadar Favourites](screenshots/repo-favorites.png)
+![RepoRadar Favourites](screenshots/repo-favourites.png)
 
 **Mobile Responsive View**
 
-![RepoRadar Mobile](screenshots/repo-mobile.png)
+![RepoRadar Mobile](screenshots/repo-mobile375.png)
