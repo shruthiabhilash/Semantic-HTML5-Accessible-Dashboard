@@ -29,8 +29,10 @@ This project is a multi-page enterprise dashboard developed using HTML5, CSS3, a
 - GitHub Pages
 - W3C Nu HTML Checker
 
+
 ## Project Structure
 
+```text
 Semantic-HTML5-Accessible-Dashboard/
 ├── index.html
 ├── pages/
@@ -38,8 +40,17 @@ Semantic-HTML5-Accessible-Dashboard/
 │   ├── users.html
 │   └── reports.html
 ├── css/
+│   ├── style.css
+│   └── components.css
 ├── js/
+│   ├── main.js
+│   ├── modal.js
+│   └── validation.js
 ├── components/
+│   ├── header.html
+│   ├── sidebar.html
+│   ├── accessible-table.html
+│   └── accessible-form.html
 ├── assets/
 ├── screenshots/
 │   ├── README.md
@@ -48,6 +59,8 @@ Semantic-HTML5-Accessible-Dashboard/
 │   ├── laptop-1024.png
 │   └── desktop-1440.png
 └── README.md
+```
+
 
 ## HTML Validation
 
