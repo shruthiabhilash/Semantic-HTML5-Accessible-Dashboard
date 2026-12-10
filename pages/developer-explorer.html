@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevExplorer - GitHub Repository Finder</title>
+
+    <title>RepoRadar - GitHub Repository Finder</title>
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/explorer.css">
@@ -17,7 +18,7 @@
     </a>
 
     <header>
-        <h1>DevExplorer</h1>
+        <h1>RepoRadar</h1>
         <p>Discover GitHub repositories and explore technologies.</p>
     </header>
 
@@ -27,6 +28,7 @@
             <h2 id="search-heading">Explore GitHub Repositories</h2>
 
             <form id="searchForm">
+
                 <label for="searchInput">Search repositories</label>
 
                 <input
@@ -57,10 +59,12 @@
                 </select>
 
                 <button type="submit">Search</button>
+
             </form>
         </section>
 
         <section aria-labelledby="results-heading">
+
             <h2 id="results-heading">Repository Results</h2>
 
             <p id="statusMessage" role="status" aria-live="polite">
@@ -75,23 +79,25 @@
 
             <div id="repositoryList" class="repository-grid">
             </div>
+
         </section>
 
         <section aria-labelledby="favorites-heading">
+
             <h2 id="favorites-heading">My Favourite Repositories</h2>
 
             <div id="favoritesList" class="repository-grid">
             </div>
+
         </section>
 
     </main>
 
     <footer>
-        <p>DevExplorer - Built using JavaScript and GitHub REST API</p>
+        <p>RepoRadar - Built using JavaScript and GitHub REST API</p>
     </footer>
 
     <script type="module" src="../js/app.js"></script>
 
 </body>
 </html>
-
