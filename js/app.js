@@ -166,12 +166,11 @@ searchForm.addEventListener("submit", async event => {
         statusMessage.textContent =
             `${currentRepositories.length} repositories found.`;
 
-    } catch (error) {
-        errorMessage.textContent =
-            "Could not load repositories. Please try again later.";
+    } } catch (error) {
+    errorMessage.textContent = error.message;
 
-        statusMessage.textContent = "Search failed.";
-        console.error(error);
+    statusMessage.textContent = "Search failed.";
+    console.error(error);
 
     } finally {
         loading.hidden = true;
