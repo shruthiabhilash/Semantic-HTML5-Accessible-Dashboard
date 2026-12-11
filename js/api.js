@@ -14,7 +14,7 @@ export async function searchRepositories(query, language, sort) {
     });
 
     try {
-        throw new Error("Test error: Unable to connect to GitHub.");
+        
         const response = await fetch(
             `https://api.github.com/search/repositories?${params}`,
             {
